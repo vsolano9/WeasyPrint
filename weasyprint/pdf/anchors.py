@@ -248,7 +248,7 @@ def add_forms(forms, matrix, pdf, page, resources, stream, font_map):
             field_stream.set_font_size(font.hash, font_size)
             options = []
             selected_values = []
-            for option in element:
+            for option in element.iter('option'):
                 value = pydyf.String(option.attrib.get('value', ''))
                 text = pydyf.String(option.text or '')
                 options.append(pydyf.Array([value, text]))

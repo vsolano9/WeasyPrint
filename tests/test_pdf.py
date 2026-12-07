@@ -936,6 +936,22 @@ def test_pdf_forms(html, fields):
 
 
 @assert_no_logs
+def test_pdf_forms_select_optgroup():
+    # Regression test for #3043. Options inside an optgroup are field options.
+    pdf = FakeHTML(string='''
+      <select>
+        <optgroup label="Group">
+          <option value="a">Alpha</option>
+          <option value="b" selected>Beta</option>
+        </optgroup>
+        <option value="c">Gamma</option>
+      </select>
+    ''').write_pdf(pdf_forms=True, uncompressed_pdf=True)
+    assert b'/Opt [[(a) (Alpha)] [(b) (Beta)] [(c) (Gamma)]]' in pdf
+    assert b'/V (b)' in pdf
+
+
+@assert_no_logs
 def test_pdf_ua_2_namespace_type():
     # Regression test for #2786.
     pdf = FakeHTML(string='<html lang="en"><body>abc').write_pdf(
